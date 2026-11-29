@@ -136,11 +136,11 @@ CREATE TABLE bronze.dim_customer(
 	customer_key INT,
 	customer_id VARCHAR(50),
 	customer_name VARCHAR(50),
-	gender VARCHAT(50),
+	gender VARCHAR(50),
 	age_group VARCHAR(50),
-	city VARCAHR(50),
+	city VARCHAR(50),
 	state VARCHAR(50),
-	registration_date DATE
+	registration_date DATE,
 	customer_segment VARCHAR(50)
 );
 
