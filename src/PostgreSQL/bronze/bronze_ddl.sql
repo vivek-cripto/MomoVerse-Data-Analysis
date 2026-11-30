@@ -1,6 +1,6 @@
-DROP TABLE IF EXISTS bronze.fact_payments; 
+DROP TABLE IF EXISTS raw.fact_payments; 
 
-CREATE TABLE bronze.fact_payments(
+CREATE TABLE raw.fact_payments(
 	payment_id INT,
 	order_id INT,
 	date_key INT,
@@ -17,9 +17,9 @@ CREATE TABLE bronze.fact_payments(
 	refund_status VARCHAR(50)
 );
 
-DROP TABLE IF EXISTS bronze.fact_order_items;
+DROP TABLE IF EXISTS raw.fact_order_items;
 
-CREATE TABLE bronze.fact_order_items(
+CREATE TABLE raw.fact_order_items(
 	order_item_id INT,
 	order_id INT,
 	product_key INT,
@@ -33,9 +33,9 @@ CREATE TABLE bronze.fact_order_items(
 	gross FLOAT
 );
 
-DROP TABLE IF EXISTS bronze.fact_orders;
+DROP TABLE IF EXISTS raw.fact_orders;
 
-CREATE TABLE bronze.fact_orders(
+CREATE TABLE raw.fact_orders(
 	order_id INT,
 	customer_key INT,
 	store_key INT,
@@ -52,9 +52,9 @@ CREATE TABLE bronze.fact_orders(
 	cancellation_reason TEXT
 );
 
-DROP TABLE IF EXISTS bronze.fact_delivery;
+DROP TABLE IF EXISTS raw.fact_delivery;
 
-CREATE TABLE bronze.fact_delivery(
+CREATE TABLE raw.fact_delivery(
 	delivery_id INT,
 	order_id INT,
 	store_key INT,
@@ -75,9 +75,9 @@ CREATE TABLE bronze.fact_delivery(
 	cancellation_reason TEXT
 );
 
-DROP TABLE IF EXISTS bronze.dim_delivery_partner;
+DROP TABLE IF EXISTS raw.dim_delivery_partner;
 
-CREATE TABLE bronze.dim_delivery_partner(
+CREATE TABLE raw.dim_delivery_partner(
 	delivery_partner_key INT,
 	partner_id VARCHAR(50),
 	partner_name VARCHAR(50),
@@ -87,27 +87,27 @@ CREATE TABLE bronze.dim_delivery_partner(
 	partner_status VARCHAR(50)
 );
 
-DROP TABLE IF EXISTS bronze.dim_order_channel;
+DROP TABLE IF EXISTS raw.dim_order_channel;
 
-CREATE TABLE bronze.dim_order_channel(
+CREATE TABLE raw.dim_order_channel(
 	channel_key INT,
 	channel_name VARCHAR(50),
 	channel_category VARCHAR(50),
 	platform_name VARCHAR(50)
 );
 
-DROP TABLE IF EXISTS bronze.dim_payment_method;
+DROP TABLE IF EXISTS raw.dim_payment_method;
 
-CREATE TABLE bronze.dim_payment_method(
+CREATE TABLE raw.dim_payment_method(
 	payment_method_key INT,
 	payment_method VARCHAR(50),
 	payment_provider VARCHAR(50),
 	payment_category VARCHAR(50)
 );
 
-DROP TABLE IF EXISTS bronze.dim_product;
+DROP TABLE IF EXISTS raw.dim_product;
 
-CREATE TABLE bronze.dim_product(
+CREATE TABLE raw.dim_product(
 	product_key INT,
 	product_id VARCHAR(50),
 	product_name VARCHAR(50),
@@ -117,9 +117,9 @@ CREATE TABLE bronze.dim_product(
 	availability_status VARCHAR(50)
 );
 
-DROP TABLE IF EXISTS bronze.dim_store;
+DROP TABLE IF EXISTS raw.dim_store;
 
-CREATE TABLE bronze.dim_store(
+CREATE TABLE raw.dim_store(
 	store_key INT,
 	store_id VARCHAR(50),
 	store_name VARCHAR(50),
@@ -130,9 +130,9 @@ CREATE TABLE bronze.dim_store(
 	monthly_rent INT
 );
 
-DROP TABLE IF EXISTS bronze.dim_customer;
+DROP TABLE IF EXISTS raw.dim_customer;
 
-CREATE TABLE bronze.dim_customer(
+CREATE TABLE raw.dim_customer(
 	customer_key INT,
 	customer_id VARCHAR(50),
 	customer_name VARCHAR(50),
@@ -144,9 +144,9 @@ CREATE TABLE bronze.dim_customer(
 	customer_segment VARCHAR(50)
 );
 
-DROP TABLE IF EXISTS bronze.dim_date;
+DROP TABLE IF EXISTS raw.dim_date;
 
-CREATE TABLE bronze.dim_date(
+CREATE TABLE raw.dim_date(
 	date_key INT,
 	full_date DATE,
 	day INT,
